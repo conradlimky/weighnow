@@ -1,0 +1,275 @@
+{
+  "yochi": {
+    "machines": [
+      [
+        "tart",
+        "ymango",
+        "taro",
+        "acai"
+      ],
+      [
+        "ystrawberry",
+        "cookiescream",
+        "matcha",
+        "ycoconut"
+      ],
+      [
+        "chocolate",
+        "butterscotch",
+        "vanilla"
+      ]
+    ],
+    "island": [
+      {
+        "name": "Fruits",
+        "items": [
+          "watermelon",
+          "kiwi",
+          "pineapple",
+          "strawberry",
+          "lychee",
+          "caramelbanana"
+        ]
+      },
+      {
+        "name": "Mochi & pearls",
+        "items": [
+          "mangopearl",
+          "strawmochi",
+          "kiwipearl",
+          "mangomochi",
+          "strawpearl"
+        ]
+      },
+      {
+        "name": "Chocolate",
+        "items": [
+          "malteser",
+          "soil",
+          "buttons",
+          "pretzel",
+          "milkdrops",
+          "zebra"
+        ]
+      },
+      {
+        "name": "Cookies & cake",
+        "items": [
+          "brownie",
+          "dough",
+          "oreo",
+          "cookie"
+        ]
+      },
+      {
+        "name": "Nuts & crunch",
+        "items": [
+          "cornflake",
+          "cashew",
+          "crumble",
+          "almondbits"
+        ]
+      },
+      {
+        "name": "Sauces",
+        "items": [
+          "milksauce",
+          "biscoffspread",
+          "dubai",
+          "raspberry",
+          "darksauce",
+          "nutella",
+          "whitesauce",
+          "pistachio"
+        ]
+      }
+    ]
+  },
+  "sogurt": {
+    "machines": [
+      [
+        "og",
+        "apple"
+      ],
+      [
+        "starry",
+        "og2"
+      ],
+      [
+        "peach",
+        "ogchoc"
+      ],
+      [
+        "guava",
+        "acai"
+      ],
+      [
+        "matcha",
+        "blacksesame"
+      ]
+    ],
+    "island": [
+      {
+        "name": "Fruits & compotes",
+        "items": [
+          "strawberry",
+          "blueberry",
+          "banana",
+          "compote",
+          "mango"
+        ]
+      },
+      {
+        "name": "Bursts & jellies",
+        "items": [
+          "passionpearl",
+          "grapepearl",
+          "chendol",
+          "mochi",
+          "pinkmochi"
+        ]
+      },
+      {
+        "name": "Crunch",
+        "items": [
+          "kunafa",
+          "crumble",
+          "coconut",
+          "pocky",
+          "pretzel",
+          "popcandy",
+          "sprinkles"
+        ]
+      },
+      {
+        "name": "Warm bakes",
+        "items": [
+          "brownie",
+          "redvelvet",
+          "cinnamelt",
+          "macadamia",
+          "milkball"
+        ]
+      },
+      {
+        "name": "Sauces",
+        "items": [
+          "choctap",
+          "caramel",
+          "magicshell",
+          "biscoffsauce",
+          "cheesecake"
+        ]
+      }
+    ]
+  },
+  "yogeek": {
+    "machines": [
+      [
+        "og",
+        "biscoff",
+        "gmango",
+        "acai"
+      ]
+    ],
+    "island": [
+      {
+        "name": "Fruits",
+        "items": [
+          "grapes",
+          "strawberry",
+          "banana",
+          "mango",
+          "blueberry"
+        ]
+      },
+      {
+        "name": "Bakes",
+        "items": [
+          "cookie",
+          "kunafa",
+          "stickyrice",
+          "brownie",
+          "dough",
+          "oreo"
+        ]
+      },
+      {
+        "name": "Crunch",
+        "items": [
+          "pistnut",
+          "granola",
+          "coconut",
+          "walnut",
+          "chocchips"
+        ]
+      },
+      {
+        "name": "Sauces",
+        "items": [
+          "hazelnut",
+          "pistachio",
+          "whitechoc",
+          "pbutter",
+          "darkchoc",
+          "biscoffsauce"
+        ]
+      }
+    ]
+  },
+  "ahcai": {
+    "machines": [
+      [
+        "acai",
+        "soy",
+        "acai2",
+        "darkchocice"
+      ]
+    ],
+    "island": [
+      {
+        "name": "Fruit & seeds",
+        "items": [
+          "strawberry",
+          "blueberry",
+          "chia"
+        ]
+      },
+      {
+        "name": "Sweets",
+        "items": [
+          "marshmallow",
+          "sourcandy",
+          "icedgems",
+          "dough"
+        ]
+      },
+      {
+        "name": "Crunch",
+        "items": [
+          "granola",
+          "cornflake",
+          "cococrunch",
+          "crumble"
+        ]
+      },
+      {
+        "name": "Biscuits & chocolate",
+        "items": [
+          "oreo",
+          "waferroll",
+          "chocchips"
+        ]
+      },
+      {
+        "name": "Sauces",
+        "items": [
+          "matchasauce",
+          "pistachio",
+          "cookiebutter",
+          "whitechoc"
+        ]
+      }
+    ]
+  }
+}

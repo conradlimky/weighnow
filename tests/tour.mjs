@@ -1,0 +1,8 @@
+// Walks to awkward spots and photographs them, to catch clipping: node tests/tour.mjs (needs npm run preview)
+import { chromium } from 'playwright-core'; const S = new URL('./shots/', import.meta.url).pathname, bad = [];
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu'] }), p = await (await b.newContext({ viewport: { width: 960, height: 640 } })).newPage(); p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => m.type() === 'error' && bad.push(m.text()));
+await p.goto('http://localhost:5191/?stats'); await p.locator(`[data-shop="${process.env.SHOP ?? 'hot-hideout'}"]`).click(); await p.locator('.shutter').waitFor({ state: 'detached' }); await p.waitForTimeout(2500); await p.screenshot({ path: S + 'tour-0.png' });
+const spots = [[0, -3, 0, 0.12], [0.5, -4.5, 3.14, 0.12], [-2.1, -4, 0.9, 0.1], [-2.99, -7.95, 0, 0.12], [-2.99, -7.95, 3.14, 0.3], [2.1, -7.95, -0.9, 0.12], [2.1, -4.5, -1.4, 0.15], [2.2, -0.8, 2.6, 0.1], [0, -7.9, 2.2, 0.5], [-1.4, 1.2, -0.5, 0.05], [2.1, -2.6, 1.6, 0.2]];
+for (let i = 0; i < spots.length; i++) { await p.evaluate(([x, z, yaw, pitch]) => { const e = window.engine; e.setView({ at: 'walk' }); e.me.position.set(x, 0, z); e.yaw = yaw; e.pitch = pitch; e.me.rotation.y = yaw + 0.6; e.snap = true; e.dirty = 9; }, spots[i]); await p.waitForTimeout(900); await p.screenshot({ path: `${S}tour-${i + 1}.png` }); }
+for (const [n, v] of [['bay', { at: 'bay', bay: 3 }], ['scale', { at: 'scale' }]]) { await p.evaluate((v) => window.engine.setView(v), v); await p.waitForTimeout(2300); await p.screenshot({ path: `${S}tour-${n}.png` }); }
+console.log(bad.length ? bad : 'no errors'); await b.close();

@@ -1,0 +1,8 @@
+node_modules
+dist
+art/build
+tests/shots
+.DS_Store
+__pycache__
+*.log
+.env*

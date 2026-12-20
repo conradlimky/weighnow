@@ -1,0 +1,11 @@
+/** Finds a walkable way round the furniture: a flood over a coarse grid, then corners pulled straight. */
+export function route(from: { x: number; z: number }, to: { x: number; z: number }, blocked: (x: number, z: number) => boolean): { x: number; z: number }[] {
+  const S = 0.14, X0 = -4.9, Z0 = -13.5, W = 71, D = 155, at = (x: number, z: number) => [Math.round((x - X0) / S), Math.round((z - Z0) / S)], px = (i: number) => ({ x: X0 + (i % W) * S, z: Z0 + Math.floor(i / W) * S });
+  const bad = new Uint8Array(W * D); for (let i = 0; i < W * D; i++) { const p = px(i); bad[i] = blocked(p.x, p.z) ? 1 : 0; }
+  const near = (x: number, z: number) => { const [a, b] = at(x, z); let best = -1, d = 1e9; for (let j = Math.max(0, b - 8); j <= Math.min(D - 1, b + 8); j++) for (let i = Math.max(0, a - 8); i <= Math.min(W - 1, a + 8); i++) { const q = Math.hypot(i - a, j - b); if (!bad[j * W + i] && q < d) { d = q; best = j * W + i; } } return best; };
+  const a = near(from.x, from.z), b = near(to.x, to.z); if (a < 0 || b < 0) return [to]; const prev = new Int32Array(W * D).fill(-1), cost = new Float32Array(W * D).fill(1e9); let open = [b]; cost[b] = 0;
+  while (open.length) { const next: number[] = []; for (const i of open) { const x = i % W, y = Math.floor(i / W); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const u = x + dx, w = y + dy, j = w * W + u; if ((!dx && !dy) || u < 0 || w < 0 || u >= W || w >= D || bad[j] || (dx && dy && (bad[y * W + u] || bad[w * W + x]))) continue; const c = cost[i] + (dx && dy ? 1.414 : 1); if (c < cost[j] - 1e-4) { cost[j] = c; prev[j] = i; next.push(j); } } } open = next; }
+  if (prev[a] < 0 && a !== b) return [to]; const pts = [{ x: from.x, z: from.z }]; for (let i = a; i >= 0 && i !== b; i = prev[i]) pts.push(px(i)); pts.push({ x: to.x, z: to.z });
+  const clear = (p: { x: number; z: number }, q: { x: number; z: number }) => { const n = Math.ceil(Math.hypot(q.x - p.x, q.z - p.z) / 0.06); for (let k = 1; k < n; k++) if (blocked(p.x + ((q.x - p.x) * k) / n, p.z + ((q.z - p.z) * k) / n)) return false; return true; };
+  const out: { x: number; z: number }[] = []; let k = 0; while (k < pts.length - 1) { let j = pts.length - 1; while (j > k + 1 && !clear(pts[k], pts[j])) j--; out.push(pts[j]); k = j; } return out;
+}
