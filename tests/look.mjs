@@ -4,7 +4,7 @@ const [id, kind = 'laptop', url = 'http://localhost:5190'] = process.argv.slice(
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), c = await b.newContext(phone ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } }), p = await c.newPage();
 p.on('pageerror', (e) => console.log('PAGE', e.message, e.stack?.split('\n')[1])); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(m.type(), m.text().slice(0, 300))); p.on('response', (r) => r.status() >= 400 && console.log(r.status(), r.url()));
 const shot = (n) => p.screenshot({ path: `${S}${id}-${kind}-${n}.png` }), wait = (ms) => p.waitForTimeout(ms);
-await p.goto(url + '/?stats'); await wait(1800);
+await p.goto(url + '/'); await wait(1800);
 if (id === 'menu') {
   await shot('home'); await p.screenshot({ path: `${S}menu-${kind}-full.png`, fullPage: true }); await p.getByRole('button', { name: 'Your character' }).click(); await wait(1500); await p.getByRole('radio', { name: 'Mochi', exact: true }).evaluate((e) => e.click()); await p.getByRole('radio', { name: 'Crown' }).evaluate((e) => e.click()); await p.getByRole('radio', { name: 'Glasses', exact: true }).evaluate((e) => e.click()); await wait(500); await shot('me'); await p.getByRole('button', { name: 'Close', exact: true }).click(); await p.getByRole('button', { name: 'Settings', exact: true }).click(); await wait(500); await shot('settings');
 } else {

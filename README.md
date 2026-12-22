@@ -13,6 +13,15 @@ npm run dev
 
 `npm run dev` can only be opened on this computer. `npm run dev:phone` also opens it to your Wi-Fi, so everyone on that network can read the project's files while it runs: use it at home, not in a cafe.
 
+## Fix things while playing
+
+The development version (`npm run dev`, port 5190) has two tools that the finished game doesn't contain:
+
+- **Wand button** (left edge): the debug panel. Jump anywhere, pause and slow down time, fill the bowl to a weight or price, walk through walls, fly the camera, show collision boxes, save and reload a moment, reset.
+- **Backtick key**: takes a picture and opens a note. Sending it saves both in `notes/new/`, with the state of the game, for Claude to pick up. Fixed ones move to `notes/done/`.
+
+It all lives in `src/dev/`. When the game gains a new mechanic, give it a tool there.
+
 ## Where things are
 
 | What | Where |
@@ -52,8 +61,11 @@ npm run art
 
 ## Test it
 
+Tests that measure or steer the finished game need its test build, which is the same game with the 3D engine reachable: `npm run build:test`, then `npm run preview:test` (port 5192).
+
 ```bash
 npm test
+node tests/debug.mjs
 node tests/look.mjs yo-chi phone
 node tests/edge.mjs
 node tests/perf.mjs 6 10

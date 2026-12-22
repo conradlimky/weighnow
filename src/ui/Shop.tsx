@@ -9,6 +9,8 @@ import { Label, Printer } from './Label';
 import { Soups, Spice, Ways } from './Counter';
 import { reachable, type Live } from './Guard';
 import { asset } from '../assets';
+import { dev } from '../dev/hooks';
+declare const __PLAYTEST__: boolean;
 import { Food, Icons, Logo, Sheet, Shutter, Tape, useRolling } from './bits';
 
 const PLAIN = { id: 'none', name: '', extra: 0 };
@@ -36,7 +38,7 @@ export default function Shop({ shop, start, onLeave, onSave, onLive }: { shop: S
   useEffect(() => {
     let e: Engine; let gone = false;
     try { e = new Engine(canvas.current!, shop, { onView: (v) => !gone && setView(v), onPick: (id) => change(id, 1), onBowl: () => setSheet('bowl'), onTreat: (id) => scoop(id, 1), onStalled: () => !gone && setPhase('failed'), onSay: (x) => !gone && setSpeech(x), onBubble: (x, y) => { const b = bubble.current; if (!b) return; const t = `translate(${Math.round(Math.min(wide.current - 90, Math.max(90, x)))}px, ${Math.round(Math.max(112, y))}px)`; if (b.style.transform !== t) b.style.transform = t; } }); } catch { setPhase('failed'); return; }
-    engine.current = e; if (import.meta.env.DEV || location.search.includes('stats')) (window as unknown as { engine: Engine }).engine = e;
+    engine.current = e; if (import.meta.env.DEV || __PLAYTEST__) (window as unknown as { engine: Engine }).engine = e;
     e.load((k) => !gone && setPct(k)).then(() => { if (gone) return; if (Object.keys(itemsRef.current).length) e.setItems(itemsRef.current); if (Object.keys(treatRef.current).length) e.setTreat(treatRef.current, true); setPhase('ready'); }).catch((err) => { console.error(err); if (!gone) { e.dispose(); engine.current = null; void reachable().then((up) => !gone && setPhase(up ? 'failed' : 'away')); } });
     return () => { gone = true; e.dispose(); engine.current = null; };
   }, [shop, change, scoop]);
@@ -65,6 +67,11 @@ export default function Shop({ shop, start, onLeave, onSave, onLive }: { shop: S
   };
   const store = () => { const id = (crypto.randomUUID?.() ?? String(Date.now() + Math.random())); setSaved(onSave({ ...draft, name: name.trim() || shop.words.mine, id, rating, notes: notes.trim(), savedAt: new Date().toISOString() }) ? 'yes' : 'no'); setSheet(null); };
   const share = async () => { const url = location.origin + location.pathname + toHash({ ...draft, name: name.trim() || shop.words.mine }); try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: name || shop.words.mine, url }); else { await navigator.clipboard.writeText(url); setShared('Link copied'); } } catch (e) { if ((e as Error).name !== 'AbortError') setShared(url); } };
+  if (import.meta.env.DEV) dev.shop = { shop, draft, view, phase, engine: engine.current,
+    set: (d) => { itemsRef.current = d.items; setItems(d.items); setSoup(d.soup); setSpice(d.spice); setBoil(d.boil); setName(d.name); treatRef.current = d.treat ?? {}; setTreat(treatRef.current); engine.current?.setItems(d.items); engine.current?.setTreat(treatRef.current, true); },
+    jump: (v) => { const e = engine.current; setSheet(null); if (!e) return setView(v); if (view.at === 'table') e.cook(null); e.setView(v); },
+    finish: () => { const e = engine.current; setSheet(null); setPrinted(false); setName((n) => n || shop.words.mine); if (!e) return setView({ at: 'table' }); if (view.at === 'table') e.cook(null); e.setView({ at: 'table' }); e.cook(base ?? PLAIN, { spice, spicy, fried: shop.fry.filter((id) => !boil.includes(id)) }); }, fail: setPhase };
+  useEffect(() => () => { if (import.meta.env.DEV) dev.shop = undefined; }, []);
   if (phase === 'away') throw new Error('The site stopped answering while the shop was loading'); // Guard takes over
   const flat = phase === 'failed';
 

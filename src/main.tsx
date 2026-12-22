@@ -6,4 +6,5 @@ import { App } from './ui/App';
 import { asset } from './assets';
 for (const n of ['icons', 'icons-toppings']) document.documentElement.style.setProperty(`--${n}`, `url(${asset(`${n}.webp`)})`);
 createRoot(document.getElementById('root')!).render(<App />);
+if (import.meta.env.DEV) void import('./dev/Debug');
 if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => {}));

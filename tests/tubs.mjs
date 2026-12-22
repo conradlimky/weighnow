@@ -1,5 +1,5 @@
 // What each tub costs: pieces and triangles per ingredient: node tests/tubs.mjs <shop> [phone]
 import { chromium } from 'playwright-core';
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage(process.argv[3] === 'phone' ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 } });
-await p.goto('http://localhost:5190/?stats'); await p.locator(`[data-shop="${process.argv[2]}"]`).click(); await p.locator('.shutter').waitFor({ state: 'detached', timeout: 60000 });
+await p.goto('http://localhost:5190/'); await p.locator(`[data-shop="${process.argv[2]}"]`).click(); await p.locator('.shutter').waitFor({ state: 'detached', timeout: 60000 });
 console.log(await p.evaluate(() => { const e = window.engine, l = e.tubs.map((t, i) => [e.shop.ingredients[i].id, t.bits.length, (t.bits[0]?.g.index.count ?? 0) / 3]).filter((q) => q[1]).map((q) => [...q, q[1] * q[2]]).sort((a, c) => c[3] - a[3]), g = [...new Set(e.tubs.map((t) => t.batch).filter(Boolean))]; return `all ${l.reduce((s, q) => s + q[3], 0)} drawn ${g.reduce((s, q) => s + q.drawRange.count / 3, 0)}\n` + l.map((q) => `${q[0]} ${q[1]}x${q[2]}=${q[3]}`).join('  '); })); await b.close();

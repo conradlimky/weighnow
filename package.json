@@ -8,6 +8,8 @@
     "dev:phone": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
+    "build:test": "vite build --mode playtest",
+    "preview:test": "python3 -m http.server 5192 --bind 127.0.0.1 --directory dist-test",
     "test": "vitest run",
     "art": "node art/build.mjs && node art/logo.mjs"
   },

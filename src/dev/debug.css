@@ -1,0 +1,9 @@
+#dev { font: 500 13px/1.3 system-ui, sans-serif; color: #fff; }
+.dev-wand { position: fixed; z-index: 60; left: 0; top: 50%; translate: 0 -50%; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 0 10px 10px 0; background: #5b2bd9; color: #fff; }
+.dev-panel { position: fixed; z-index: 59; left: 52px; top: 8px; bottom: 8px; width: min(268px, calc(100vw - 60px)); overflow-y: auto; overscroll-behavior: contain; background: #17131fee; border-radius: 10px; padding: 10px 12px 14px; }
+.dev-panel h3 { margin: 12px 0 5px; font-size: 13px; font-weight: 700; } .dev-panel > div, .dev-panel form { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; } .dev-panel form { margin-top: 6px; }
+.dev-panel button, .dev-panel select, .dev-panel input, .dev-note button { font: inherit; color: #fff; background: #3a3348; border: 0; border-radius: 6px; padding: 7px 9px; min-height: 32px; } .dev-panel select { width: 100%; margin-bottom: 6px; } .dev-panel input { width: 70px; }
+.dev-panel button[aria-pressed=true] { background: #7a4dff; } .dev-panel button:disabled, .dev-note button:disabled { opacity: .4; }
+.dev-stat { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-variant-numeric: tabular-nums; } .dev-stat b { width: 100%; font-size: 18px; }
+.dev-note { width: min(460px, calc(100vw - 24px)); border: 0; border-radius: 12px; padding: 14px; background: #17131f; color: #fff; } .dev-note::backdrop { background: #0009; } .dev-note form { display: grid; gap: 10px; } .dev-note img { width: 100%; max-height: 40vh; object-fit: contain; background: #000; border-radius: 6px; }
+.dev-note textarea { font: inherit; font-size: 16px; color: #17131f; background: #fff; border: 0; border-radius: 6px; padding: 9px; resize: vertical; } .dev-note p { margin: 0; color: #ff9c9c; } .dev-note form > div { display: flex; justify-content: flex-end; gap: 8px; } .dev-note button:not([type=button]) { background: #7a4dff; }

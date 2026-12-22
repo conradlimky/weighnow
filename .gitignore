@@ -6,3 +6,5 @@ tests/shots
 __pycache__
 *.log
 .env*
+dist-test
+notes/

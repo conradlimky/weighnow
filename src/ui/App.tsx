@@ -9,6 +9,7 @@ import { Label } from './Label';
 import { Brand, Icons, Sheet, Shutter, Tape, Title } from './bits';
 import { Face, Options, Wardrobe } from './Menus';
 import { WordArt } from './WordArt';
+import { dev } from '../dev/hooks';
 import { Guard, reopened, reopening } from './Guard';
 const importShop = () => import('./Shop');
 const Shop = lazy(importShop);
@@ -31,6 +32,7 @@ export function App() {
   // A recipe link pasted into this tab only changes the part after the #, which doesn't reload the page.
   useEffect(() => { const f = () => { const o = order(fromHash(location.hash)); if (!o) return; setOpen(null); setViewing(null); setMenu(null); setShared(o); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
 
+  if (import.meta.env.DEV) dev.app = { open: enter, home: () => { setMenu(null); setViewing(null); if (open) leave(); }, menu: setMenu };
   if (open) return <Guard shop={open.shop} draft={open.draft} onLeave={leave}>{(tell) => <Suspense fallback={<div className="stage"><Shutter shop={open.shop} /></div>}><Shop shop={open.shop} start={open.draft} onLeave={leave} onSave={save} onLive={tell} /></Suspense>}</Guard>;
   const seen = viewing && order(viewing);
   return (
