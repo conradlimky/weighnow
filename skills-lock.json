@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "threejs-gltf-loading": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "de129df2ac66d0d0de32843a3c2af40e76631fbe756d2f1aa97f7267ea48bf9c",
+      "skillPath": "skills/web-engines/threejs-gltf-loading/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "threejs-materials-lighting": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "17f96bd58b0d8c872446086c0bfd0fa7994c9d589569acdf0b155204956dae4f",
+      "skillPath": "skills/web-engines/threejs-materials-lighting/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "threejs-scene-setup": {
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "computedHash": "22ed2b458b858018a602988327131417982965975edac739d12d425cf778d99c",
+      "skillPath": "skills/web-engines/threejs-scene-setup/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
